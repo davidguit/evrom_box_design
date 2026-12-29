@@ -3,6 +3,8 @@ import '../core/units.dart';
 import '../data/app_store.dart';
 import '../data/project.dart';
 import 'dialogs.dart';
+import 'builder/builder_page.dart';
+
 
 /// Medidas orientativas (4.5 x 6.25 x 3.5 pulg). Verifica con tu figura.
 final _builtIn = Project(
@@ -48,7 +50,16 @@ class _HomeShellState extends State<HomeShell> {
         title: Text(p.name),
         subtitle: Text(
             '${u.format(p.width)} × ${u.format(p.height)} × ${u.format(p.depth)} ${u.name}'),
-        onTap: p.isTemplate ? () => _create(p) : null,
+        onTap: p.isTemplate
+    ? () => _create(p)
+    : () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => BuilderPage(store: store, project: p),
+          ),
+        );
+      },
         trailing: builtIn
             ? null
             : PopupMenuButton<String>(

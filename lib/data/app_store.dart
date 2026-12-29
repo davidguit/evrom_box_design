@@ -30,6 +30,9 @@ class AppStore extends ChangeNotifier {
   String newId() => '${DateTime.now().microsecondsSinceEpoch}-${_seq++}';
 
   Future<void> add(Project p) => _commit([..._items, p]);
+  Future<void> update(Project p) => _commit([
+  for (final x in _items)
+    if (x.id == p.id) p else x]);
   Future<void> rename(Project p, String name) => _commit(
       [for (final x in _items) x.id == p.id ? x.copyWith(name: name) : x]);
   Future<void> duplicate(Project p) =>
